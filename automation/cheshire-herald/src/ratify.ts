@@ -7,13 +7,16 @@ import type { HeraldEnv, PublishPlatform, SocialBatch } from "./env";
 import { publishFacebook } from "./platforms/facebook";
 import { publishLinkedIn } from "./platforms/linkedin";
 import { publishX } from "./platforms/x";
-import { getBatchById, saveBatch, transitionStatus } from "./staging";
+import { batchContentHash } from "./content-hash";
+import { getBatchById, transitionStatus } from "./staging";
 
 const VALID_PLATFORMS: PublishPlatform[] = ["linkedin", "x", "facebook"];
 
 export interface RatifyBody {
   batch_id: string;
   platforms: PublishPlatform[];
+  /** SHA-256 of the exact text the human reviewed (from GET /staging/pending). */
+  content_hash: string;
 }
 
 export interface RejectBody {
@@ -32,7 +35,9 @@ function parseRatifyBody(body: unknown): RatifyBody | null {
       typeof p === "string" && VALID_PLATFORMS.includes(p as PublishPlatform)
   );
   if (platforms.length === 0) return null;
-  return { batch_id, platforms };
+  const content_hash = typeof o.content_hash === "string" ? o.content_hash.trim().toLowerCase() : "";
+  if (!/^[0-9a-f]{64}$/.test(content_hash)) return null;
+  return { batch_id, platforms, content_hash };
 }
 
 async function publishToPlatform(
@@ -71,47 +76,72 @@ export async function handleRatifyAndPublish(
 
   const parsed = parseRatifyBody(body);
   if (!parsed) {
-    return jsonResponse({ error: "batch_id and platforms required" }, 400);
+    return jsonResponse({ error: "batch_id, platforms and content_hash required" }, 400);
   }
 
   const batch = await getBatchById(env, parsed.batch_id);
   if (!batch) {
     return jsonResponse({ error: "batch_not_found" }, 404);
   }
-  if (batch.status !== "PENDING_HUMAN_PIVOT") {
+  // FAILED is allowed so a partial failure can be retried; posts that already
+  // went out are skipped below.
+  if (batch.status !== "PENDING_HUMAN_PIVOT" && batch.status !== "FAILED") {
     return jsonResponse({ error: "invalid_status", status: batch.status }, 409);
   }
 
-  await transitionStatus(env, parsed.batch_id, "RATIFIED");
-
-  const publish_results: SocialBatch["publish_results"] = {};
-  const outcomes: Array<{ platform: string; ok: boolean; platform_id?: string; error?: string }> = [];
-
-  for (const platform of parsed.platforms) {
-    const result = await publishToPlatform(env, platform, batch);
-    publish_results[platform] = {
-      ok: result.ok,
-      platform_id: result.platform_id,
-      error: result.error,
-    };
-    outcomes.push(result);
+  // The approval covers only the text that was reviewed. A draft regenerated
+  // under the same batch id has a different hash and is refused.
+  const currentHash = await batchContentHash(batch);
+  if (currentHash !== parsed.content_hash) {
+    return jsonResponse({ error: "content_changed", batch_id: parsed.batch_id }, 409);
   }
 
-  const allOk = outcomes.every((o) => o.ok);
-  const anyOk = outcomes.some((o) => o.ok);
-  const finalStatus = allOk ? "PUBLISHED" : anyOk ? "FAILED" : "FAILED";
+  // Atomic claim: only one ratify per reviewed draft can publish at a time.
+  const lock = env.BATCH_LOCK.get(env.BATCH_LOCK.idFromName(`${parsed.batch_id}:${currentHash}`));
+  const claim = await lock.claim();
+  if (!claim.ok) {
+    return jsonResponse({ error: "already_in_progress_or_done", batch_id: parsed.batch_id }, 409);
+  }
 
-  const updated = await transitionStatus(env, parsed.batch_id, finalStatus, {
-    publish_results,
-  });
+  let allOk = false;
+  try {
+    await transitionStatus(env, parsed.batch_id, "RATIFIED");
 
-  return jsonResponse({
-    ok: allOk,
-    batch_id: parsed.batch_id,
-    status: updated?.status ?? finalStatus,
-    results: outcomes,
-    note: "instagram_and_tiktok_are_draft_only_in_v1",
-  });
+    const publish_results: SocialBatch["publish_results"] = { ...(batch.publish_results ?? {}) };
+    const outcomes: Array<{ platform: string; ok: boolean; platform_id?: string; error?: string; skipped?: boolean }> = [];
+
+    for (const platform of parsed.platforms) {
+      const prior = claim.done[platform];
+      if (prior?.ok) {
+        outcomes.push({ platform, ...prior, skipped: true });
+        continue;
+      }
+      const result = await publishToPlatform(env, platform, batch);
+      const record = { ok: result.ok, platform_id: result.platform_id, error: result.error };
+      await lock.record(platform, record);
+      publish_results[platform] = record;
+      outcomes.push(result);
+    }
+
+    allOk = outcomes.every((o) => o.ok);
+    const finalStatus = allOk ? "PUBLISHED" : "FAILED";
+
+    const updated = await transitionStatus(env, parsed.batch_id, finalStatus, {
+      publish_results,
+    });
+
+    return jsonResponse({
+      ok: allOk,
+      batch_id: parsed.batch_id,
+      status: updated?.status ?? finalStatus,
+      results: outcomes,
+      note: "instagram_and_tiktok_are_draft_only_in_v1",
+    });
+  } finally {
+    // Keep the claim after a full publish so it can never run twice.
+    // Release it otherwise so a retry can finish the remaining platforms.
+    if (!allOk) await lock.release();
+  }
 }
 
 export async function handleReject(request: Request, env: HeraldEnv): Promise<Response> {
@@ -138,6 +168,15 @@ export async function handleReject(request: Request, env: HeraldEnv): Promise<Re
     return jsonResponse({ error: "invalid_status", status: batch.status }, 409);
   }
 
+  // Claim the same lock so a reject can't race a publish already under way.
+  const lock = env.BATCH_LOCK.get(
+    env.BATCH_LOCK.idFromName(`${batch_id}:${await batchContentHash(batch)}`)
+  );
+  const claim = await lock.claim();
+  if (!claim.ok) {
+    return jsonResponse({ error: "already_in_progress_or_done", batch_id }, 409);
+  }
+
   const updated = await transitionStatus(env, batch_id, "REJECTED");
   return jsonResponse({ ok: true, batch_id, status: updated?.status });
 }
@@ -148,7 +187,7 @@ export async function handlePending(env: HeraldEnv): Promise<Response> {
   if (!batch) {
     return jsonResponse({ ok: true, pending: false, batch: null });
   }
-  return jsonResponse({ ok: true, pending: true, batch });
+  return jsonResponse({ ok: true, pending: true, batch, content_hash: await batchContentHash(batch) });
 }
 
 export async function handleBatchById(env: HeraldEnv, batchId: string): Promise<Response> {
@@ -156,7 +195,7 @@ export async function handleBatchById(env: HeraldEnv, batchId: string): Promise<
   if (!batch) {
     return jsonResponse({ error: "batch_not_found" }, 404);
   }
-  return jsonResponse({ ok: true, batch });
+  return jsonResponse({ ok: true, batch, content_hash: await batchContentHash(batch) });
 }
 
 /** Manual cron trigger for local dev (Bearer required) */

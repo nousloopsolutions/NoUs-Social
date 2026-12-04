@@ -19,6 +19,8 @@ import {
   handleTriggerDraft,
 } from "./ratify";
 
+export { BatchLock } from "./batch-lock";
+
 function parsePath(url: URL): { path: string; batchId: string | null } {
   let path = url.pathname;
   if (path.endsWith("/") && path.length > 1) path = path.slice(0, -1);

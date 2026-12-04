@@ -14,6 +14,16 @@ binding = "SOCIAL_STAGING"
 id = "00000000000000000000000000000000"
 preview_id = "00000000000000000000000000000000"
 
+# One Durable Object per reviewed draft: makes ratification atomic and keeps
+# per-platform outcomes so a retry never re-posts.
+[[durable_objects.bindings]]
+name = "BATCH_LOCK"
+class_name = "BatchLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BatchLock"]
+
 [triggers]
 crons = ["0 14 * * MON"]
 

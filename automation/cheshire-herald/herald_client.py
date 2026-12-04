@@ -4,8 +4,8 @@ Cheshire-Herald local client — Ghost-IP pull model (outbound HTTPS only).
 
 Usage:
   python scripts/herald_client.py pending
-  python scripts/herald_client.py ratify --batch-id 2026-W22 --platforms linkedin,x,facebook
-  python scripts/herald_client.py reject --batch-id 2026-W22
+  python herald_client.py ratify --batch-id 2026-W22 --content-hash <hash from pending> --platforms linkedin,x,facebook
+  python herald_client.py reject --batch-id 2026-W22
   python scripts/herald_client.py draft   # trigger cron draft (dev)
 
 Env:
@@ -51,8 +51,10 @@ def cmd_pending(open_md: bool = False) -> int:
     data = r.json()
     print(json.dumps(data, indent=2))
     batch = data.get("batch")
+    if batch and data.get("content_hash"):
+        print(f"\nContent hash (pass to ratify): {data['content_hash']}", file=sys.stderr)
     if open_md and batch:
-        md = _batch_to_markdown(batch)
+        md = _batch_to_markdown(batch, data.get("content_hash", ""))
         path = os.path.join(tempfile.gettempdir(), f"herald_{batch.get('batch_id', 'draft')}.md")
         with open(path, "w", encoding="utf-8") as f:
             f.write(md)
@@ -60,10 +62,11 @@ def cmd_pending(open_md: bool = False) -> int:
     return 0
 
 
-def _batch_to_markdown(batch: Dict[str, Any]) -> str:
+def _batch_to_markdown(batch: Dict[str, Any], content_hash: str = "") -> str:
     lines = [
         f"# Cheshire-Herald Draft — {batch.get('batch_id', '')}",
         f"Status: {batch.get('status', '')}",
+        f"Content hash: {content_hash}",
         "",
         "## News context",
     ]
@@ -96,9 +99,9 @@ def _batch_to_markdown(batch: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def cmd_ratify(batch_id: str, platforms: List[str]) -> int:
+def cmd_ratify(batch_id: str, platforms: List[str], content_hash: str) -> int:
     _require_salt()
-    body = {"batch_id": batch_id, "platforms": platforms}
+    body = {"batch_id": batch_id, "platforms": platforms, "content_hash": content_hash}
     r = httpx.post(
         f"{DEFAULT_BASE}/ratify-and-publish",
         headers=_headers(),
@@ -148,6 +151,11 @@ def main() -> int:
     p_ratify = sub.add_parser("ratify", help="Ratify and publish to platforms")
     p_ratify.add_argument("--batch-id", required=True)
     p_ratify.add_argument(
+        "--content-hash",
+        required=True,
+        help="Hash shown by `pending` for the exact text you reviewed",
+    )
+    p_ratify.add_argument(
         "--platforms",
         default="linkedin,x,facebook",
         help="Comma-separated: linkedin,x,facebook",
@@ -166,7 +174,7 @@ def main() -> int:
             return cmd_pending(open_md=getattr(args, "open", False))
         if args.command == "ratify":
             plats = [p.strip() for p in args.platforms.split(",") if p.strip()]
-            return cmd_ratify(args.batch_id, plats)
+            return cmd_ratify(args.batch_id, plats, args.content_hash)
         if args.command == "reject":
             return cmd_reject(args.batch_id)
         if args.command == "draft":

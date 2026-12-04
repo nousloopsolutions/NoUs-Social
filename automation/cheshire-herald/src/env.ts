@@ -42,6 +42,7 @@ export interface SocialBatch {
 export interface HeraldEnv {
   AI: Ai;
   SOCIAL_STAGING: KVNamespace;
+  BATCH_LOCK: DurableObjectNamespace<import("./batch-lock").BatchLock>;
   HERALD_MODEL?: string;
   SOVEREIGN_SALT?: string;
   SCRUBBER_SECRET?: string;
