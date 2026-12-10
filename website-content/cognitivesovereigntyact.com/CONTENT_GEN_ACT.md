@@ -20,14 +20,14 @@ Use these specs to generate the CARB S-Rating hero and the Act landing UI.
 > Legislative seal style: shield or round seal with a single bold letter “S” in the center, gold/amber (#f59e0b) on dark navy (#0f172a). Small “SEVERANCE” or “CARB” text below. Clean, authoritative, minimal. No people, no icons. Vector-style, high contrast. Suitable for Minnesota State Legislature letterhead.
 
 **Where it lives:**  
-- Repo: `assets/carb-icons/` (we already have `carb-S.svg`; this hero can be a larger, hero-specific variant).  
+- Repo: `assets/carb-icons/` (in the deployment repo; in `NoUs-Social`, generated assets live under `website-content/cognitivesovereigntyact.com/`).  
 - R2: `the-act/assets/hero-carb-s.svg` (or equivalent) so the Act page can reference it.
 
 ---
 
 ## 2. v0.app prompt — Act landing page UI
 
-Paste the block below into [v0.dev](https://v0.dev) (or similar) to generate the React/UI for the Act’s landing page. Then port the structure and styling to static HTML/CSS for `content/cognitivesovereigntyact.com/index.html` (or keep as a component if you use a stack that supports it).
+Paste the block below into [v0.dev](https://v0.dev) (or similar) to generate the React/UI for the Act’s landing page. Then port the structure and styling to static HTML/CSS for `website-content/cognitivesovereigntyact.com/index.html` (or keep as a component if you use a stack that supports it).
 
 **v0.app prompt:**
 
@@ -45,12 +45,14 @@ Requirements:
 
 **After generation:**  
 - Export or copy the component structure and styles.  
-- Map to our existing `content/cognitivesovereigntyact.com/index.html` and `style.css` (or replace with the generated layout).  
+- Map to our existing `website-content/cognitivesovereigntyact.com/index.html` and `style.css` (or replace with the generated layout).  
 - Ensure `<meta name="carb-severance-level" content="S">` stays in `<head>` and the hero/footer use the CARB S asset from R2 or `/assets/`.
 
 ---
 
 ## 3. R2 sync after new assets
+
+> Note: `NoUs-Social` has no root `package.json` or `scripts/r2-sync.js`; run `npm run r2:sync` from the deployment repo where R2 sync is configured.
 
 When the hero graphic and any new assets are ready:
 
@@ -58,7 +60,7 @@ When the hero graphic and any new assets are ready:
 npm run r2:sync
 ```
 
-Add to `scripts/r2-sync.js` SYNC_MAP if you put the hero in a path not already synced (e.g. `content/cognitivesovereigntyact.com/assets/` → `the-act/assets/`).
+Add to `scripts/r2-sync.js` SYNC_MAP if you put the hero in a path not already synced (e.g. `website-content/cognitivesovereigntyact.com/assets/` → `the-act/assets/`).
 
 ---
 

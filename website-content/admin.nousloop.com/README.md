@@ -2,7 +2,7 @@
 
 **The Glass:** Static HTML/JS dashboard that polls `https://api.nousloop.com/v1/vault` every 5s and renders the Merkle-chained pulse archive (VDS 90000). Dark mode: background `#0A0A0B`, navy `#0f172a`, gold `#f59e0b`.
 
-**Routing:** Worker siteMap `admin.nousloop.com` → R2 prefix `admin`. Sync via `npm run r2:sync` (content/admin.nousloop.com → admin).
+**Routing:** Worker siteMap `admin.nousloop.com` → R2 prefix `admin`. Sync via `npm run r2:sync` in the Cloudflare deployment repo (`website-content/admin.nousloop.com` → `admin`; `NoUs-Social` has no root `package.json` or `r2:sync` script).
 
 ---
 
