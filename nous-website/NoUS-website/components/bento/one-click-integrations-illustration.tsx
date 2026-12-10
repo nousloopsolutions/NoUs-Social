@@ -4,8 +4,19 @@ interface OneClickIntegrationsIllustrationProps {
   className?: string
 }
 
+type OciCssVars = React.CSSProperties & {
+  "--oci-primary-color": string
+  "--oci-background-color": string
+  "--oci-foreground-color": string
+  "--oci-muted-foreground-color": string
+  "--oci-border-color": string
+  "--oci-shadow-color": string
+  "--oci-gradient-light-gray-start": string
+  "--oci-gradient-light-gray-end": string
+}
+
 const OneClickIntegrationsIllustration: React.FC<OneClickIntegrationsIllustrationProps> = ({ className = "" }) => {
-  const themeVars = {
+  const themeVars: OciCssVars = {
     "--oci-primary-color": "hsl(var(--primary))",
     "--oci-background-color": "hsl(var(--background))",
     "--oci-foreground-color": "hsl(var(--foreground))",
@@ -14,7 +25,7 @@ const OneClickIntegrationsIllustration: React.FC<OneClickIntegrationsIllustratio
     "--oci-shadow-color": "rgba(0, 0, 0, 0.12)",
     "--oci-gradient-light-gray-start": "hsl(var(--foreground) / 0.2)",
     "--oci-gradient-light-gray-end": "transparent",
-  } as React.CSSProperties
+  }
 
   // Helper component for rendering each logo box
   const LogoBox: React.FC<{
