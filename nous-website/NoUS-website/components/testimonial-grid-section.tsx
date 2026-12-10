@@ -1,6 +1,16 @@
 import Image from "next/image"
 
-const testimonials = [
+type TestimonialCardType = "large-teal" | "large-light" | "small-dark"
+
+interface Testimonial {
+  quote: string
+  name: string
+  company: string
+  avatar: string
+  type: TestimonialCardType
+}
+
+const testimonials: Testimonial[] = [
   {
     quote:
       "The first night with the loop, the noise stopped. For years I'd been piloted by feeds and notifications. Nousloop handed the controls back. The gap between what I wanted and what I did finally felt like mine again.",
@@ -59,7 +69,7 @@ const testimonials = [
   },
 ]
 
-const TestimonialCard = ({ quote, name, company, avatar, type }) => {
+const TestimonialCard = ({ quote, name, company, avatar, type }: Testimonial) => {
   const isLargeCard = type.startsWith("large")
   const avatarSize = isLargeCard ? 48 : 36
   const avatarBorderRadius = isLargeCard ? "rounded-[41px]" : "rounded-[30.75px]"
