@@ -14,7 +14,7 @@ export function SocialProof() {
             alt={`Company Logo ${i + 1}`}
             width={400}
             height={120}
-            className="w-full max-w-[400px] h-auto object-contain grayscale opacity-70"
+            className="w-full max-w-[400px] h-auto object-contain grayscale opacity-85"
           />
         ))}
       </div>

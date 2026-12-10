@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button"
-import { Header } from "./header"
 import Link from "next/link"
 
 export function HeroSection() {
@@ -12,16 +11,11 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(var(--primary)/0.08)_0%,_transparent_70%)]" />
       </div>
 
-      {/* Header */}
-      <div className="absolute top-0 left-0 right-0 z-20">
-        <Header />
-      </div>
-
       {/* Main content - centered vertically */}
       <div className="relative z-10 flex flex-col items-center justify-center flex-1 max-w-4xl mx-auto pt-24 pb-16">
         {/* Small status badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-primary/30 bg-primary/5 mb-8">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse motion-reduce:animate-none" />
           <span className="text-primary font-mono text-xs uppercase tracking-[0.15em]">
             The Severance Begins
           </span>
@@ -45,14 +39,15 @@ export function HeroSection() {
         </p>
 
         {/* Single powerful CTA */}
-        <Link href="#pricing-section">
-          <Button className="bg-primary text-primary-foreground hover:bg-primary-dark px-10 py-4 rounded font-bold text-lg uppercase tracking-wider box-glow ring-1 ring-primary/30 transition-all">
-            Sever The Loop
-          </Button>
-        </Link>
+        <Button
+          asChild
+          className="bg-primary text-primary-foreground hover:bg-primary-dark px-10 py-4 rounded font-bold text-lg uppercase tracking-wider box-glow ring-1 ring-primary/30 transition-all"
+        >
+          <Link href="#pricing-section">Sever The Loop</Link>
+        </Button>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground/50">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground">
           <span className="text-xs font-mono uppercase tracking-widest">Scroll</span>
           <div className="w-px h-8 bg-gradient-to-b from-muted-foreground/50 to-transparent" />
         </div>

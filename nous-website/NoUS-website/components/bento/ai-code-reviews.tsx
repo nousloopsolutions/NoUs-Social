@@ -36,7 +36,7 @@ const AiCodeReviews: React.FC = () => {
           width: "340px",
           height: "205.949px",
           background: "linear-gradient(180deg, var(--ai-background-color) 0%, transparent 100%)",
-          opacity: 0.6,
+          opacity: 0.9,
           borderRadius: "8.826px",
           border: "0.791px solid var(--ai-border-color)",
           overflow: "hidden",
@@ -183,7 +183,8 @@ const AiCodeReviews: React.FC = () => {
             <p style={{ margin: 0, whiteSpace: "pre-wrap", fontWeight: 400 }}> /&gt;</p>
             <p style={{ margin: 0, whiteSpace: "pre-wrap", fontWeight: 400 }}> &lt;/svg&gt;</p>
           </div>
-          <button
+          <div
+            aria-hidden="true"
             style={{
               position: "absolute",
               top: "calc(50% + 29.745px)",
@@ -226,7 +227,7 @@ const AiCodeReviews: React.FC = () => {
             >
               ⌘Y
             </span>
-          </button>
+          </div>
         </div>
       </div>
     </div>

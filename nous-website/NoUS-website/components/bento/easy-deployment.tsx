@@ -123,7 +123,8 @@ const DeploymentEasy: React.FC<DeploymentEasyProps> = ({ width = "100%", height 
       {/* -------------------------------------------------------- */}
       {/* Call-to-action button                                   */}
       {/* -------------------------------------------------------- */}
-      <button
+      <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           top: "calc(50% + 57.6px)",
@@ -150,7 +151,7 @@ const DeploymentEasy: React.FC<DeploymentEasyProps> = ({ width = "100%", height 
         }}
       >
         🚀 Deploy on Vercel
-      </button>
+      </div>
     </div>
   )
 }

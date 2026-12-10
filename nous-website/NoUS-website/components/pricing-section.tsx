@@ -1,11 +1,20 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(true)
+  const [shouldReduceMotion, setShouldReduceMotion] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setShouldReduceMotion(mq.matches)
+    const onChange = () => setShouldReduceMotion(mq.matches)
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
 
   const pricingPlans = [
     {
@@ -76,8 +85,10 @@ export function PricingSection() {
         <div className="pt-4">
           <div className="p-0.5 bg-muted rounded-lg outline outline-1 outline-[#0307120a] outline-offset-[-1px] flex justify-start items-center gap-1 md:mt-0">
             <button
+              type="button"
+              aria-pressed={isAnnual}
               onClick={() => setIsAnnual(true)}
-              className={`pl-2 pr-1 py-1 flex justify-start items-start gap-2 rounded-md ${isAnnual ? "bg-accent shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.08)]" : ""}`}
+              className={`pl-2 pr-1 py-1 flex justify-start items-start gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${isAnnual ? "bg-accent shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.08)]" : ""}`}
             >
               <span
                 className={`text-center text-sm font-medium leading-tight ${isAnnual ? "text-accent-foreground" : "text-zinc-400"}`}
@@ -86,8 +97,10 @@ export function PricingSection() {
               </span>
             </button>
             <button
+              type="button"
+              aria-pressed={!isAnnual}
               onClick={() => setIsAnnual(false)}
-              className={`px-2 py-1 flex justify-start items-start rounded-md ${!isAnnual ? "bg-accent shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.08)]" : ""}`}
+              className={`px-2 py-1 flex justify-start items-start rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${!isAnnual ? "bg-accent shadow-[0px_1px_1px_-0.5px_rgba(0,0,0,0.08)]" : ""}`}
             >
               <span
                 className={`text-center text-sm font-medium leading-tight ${!isAnnual ? "text-accent-foreground" : "text-zinc-400"}`}
@@ -126,23 +139,41 @@ export function PricingSection() {
                     >
                       <span className="invisible">{isAnnual ? plan.annualPrice : plan.monthlyPrice}</span>
                       <span
-                        className="absolute inset-0 flex items-center transition-all duration-500"
-                        style={{
-                          opacity: isAnnual ? 1 : 0,
-                          transform: `scale(${isAnnual ? 1 : 0.8})`,
-                          filter: `blur(${isAnnual ? 0 : 4}px)`,
-                        }}
+                        className="absolute inset-0 flex items-center transition-all duration-500 motion-reduce:transition-none pricing-price-transition"
+                        style={
+                          shouldReduceMotion
+                            ? {
+                                opacity: isAnnual ? 1 : 0,
+                                transform: "none",
+                                filter: "none",
+                                transitionDuration: "0ms",
+                              }
+                            : {
+                                opacity: isAnnual ? 1 : 0,
+                                transform: `scale(${isAnnual ? 1 : 0.8})`,
+                                filter: `blur(${isAnnual ? 0 : 4}px)`,
+                              }
+                        }
                         aria-hidden={!isAnnual}
                       >
                         {plan.annualPrice}
                       </span>
                       <span
-                        className="absolute inset-0 flex items-center transition-all duration-500"
-                        style={{
-                          opacity: !isAnnual ? 1 : 0,
-                          transform: `scale(${!isAnnual ? 1 : 0.8})`,
-                          filter: `blur(${!isAnnual ? 0 : 4}px)`,
-                        }}
+                        className="absolute inset-0 flex items-center transition-all duration-500 motion-reduce:transition-none pricing-price-transition"
+                        style={
+                          shouldReduceMotion
+                            ? {
+                                opacity: !isAnnual ? 1 : 0,
+                                transform: "none",
+                                filter: "none",
+                                transitionDuration: "0ms",
+                              }
+                            : {
+                                opacity: !isAnnual ? 1 : 0,
+                                transform: `scale(${!isAnnual ? 1 : 0.8})`,
+                                filter: `blur(${!isAnnual ? 0 : 4}px)`,
+                              }
+                        }
                         aria-hidden={isAnnual}
                       >
                         {plan.monthlyPrice}
@@ -162,7 +193,8 @@ export function PricingSection() {
                 </div>
               </div>
               <Button
-                className={`self-stretch px-5 py-2 rounded-[40px] flex justify-center items-center ${plan.buttonClass}`}
+                type="button"
+                className={`self-stretch px-5 py-2 rounded-[40px] flex justify-center items-center ${plan.buttonClass} ${plan.popular ? "focus-visible:ring-primary-foreground focus-visible:ring-offset-primary" : ""}`}
               >
                 <div className="px-1.5 flex justify-center items-center gap-2">
                   <span

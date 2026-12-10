@@ -77,7 +77,7 @@ const TestimonialCard = ({ quote, name, company, avatar, type }) => {
     cardClasses += " bg-primary"
     quoteClasses += " text-primary-foreground text-2xl font-medium leading-8"
     nameClasses += " text-primary-foreground text-base font-normal leading-6"
-    companyClasses += " text-primary-foreground/60 text-base font-normal leading-6"
+    companyClasses += " text-primary-foreground/85 text-base font-normal leading-6"
     cardHeight = "h-[502px]"
     backgroundElements = (
       <div
