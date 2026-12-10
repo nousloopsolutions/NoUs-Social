@@ -21,6 +21,11 @@ Brand art, campaign material and the content workflow for NoUs Loop. NoUs Loop b
 
 No draft goes live without human approval.
 
+## Website & tools
+
+- **Website app:** Next.js 15 site in [nous-website/NoUS-website/](nous-website/NoUS-website/README.md) (`cd nous-website/NoUS-website && pnpm install --frozen-lockfile && pnpm dev`).
+- **Docs & scripts:** [docs/DIVERGENTS_MANIFESTO.md](docs/DIVERGENTS_MANIFESTO.md), [PROJECT_INFO.md](PROJECT_INFO.md), and `python3 tools/social_gravity.py` (requires `numpy`).
+
 ## Privacy
 
 This repo holds no personal or customer data. Drafts never include anyone's private information.
