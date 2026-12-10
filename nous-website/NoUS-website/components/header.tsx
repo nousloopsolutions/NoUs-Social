@@ -27,7 +27,7 @@ export function Header() {
     <header className="w-full py-4 px-6">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link href="#" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <img src="/images/nousloop-icon.png" alt="Nousloop logo" className="h-8 w-8 object-contain" />
             <span className="text-foreground text-xl font-bold uppercase tracking-wide">
               Nous<span className="text-primary">loop</span>

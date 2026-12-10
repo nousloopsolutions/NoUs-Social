@@ -20,7 +20,13 @@ export function FooterSection() {
           <a href="#" aria-label="Twitter" className="w-4 h-4 flex items-center justify-center">
             <Twitter className="w-full h-full text-muted-foreground" />
           </a>
-          <a href="#" aria-label="GitHub" className="w-4 h-4 flex items-center justify-center">
+          <a
+            href="https://github.com/nousloopsolutions"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="w-4 h-4 flex items-center justify-center"
+          >
             <Github className="w-full h-full text-muted-foreground" />
           </a>
           <a href="#" aria-label="LinkedIn" className="w-4 h-4 flex items-center justify-center">
@@ -39,13 +45,13 @@ export function FooterSection() {
             <a href="#pricing-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
               Access Tiers
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#features-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
               Sovereignty
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#features-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
               Neural Previews
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#features-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
               Resistance Agents
             </a>
           </div>

@@ -16,9 +16,34 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nousloop.com'),
   title: 'Nousloop - General-Purpose Neuro-Prosthetic',
   description: 'Closing the gap between intent and action. Building the world\'s first General-Purpose Neuro-Prosthetic with sovereign, mathematical precision.',
   generator: 'v0.app',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Nousloop - General-Purpose Neuro-Prosthetic',
+    description: 'Closing the gap between intent and action. Building the world\'s first General-Purpose Neuro-Prosthetic with sovereign, mathematical precision.',
+    url: 'https://nousloop.com',
+    siteName: 'Nousloop',
+    type: 'website',
+    images: [
+      {
+        url: '/images/lets-sever-humans.jpg',
+        width: 1024,
+        height: 1024,
+        alt: 'Nousloop - General-Purpose Neuro-Prosthetic',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nousloop - General-Purpose Neuro-Prosthetic',
+    description: 'Closing the gap between intent and action. Building the world\'s first General-Purpose Neuro-Prosthetic with sovereign, mathematical precision.',
+    images: ['/images/lets-sever-humans.jpg'],
+  },
   icons: {
     icon: [
       {
