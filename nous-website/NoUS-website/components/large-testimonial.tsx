@@ -15,7 +15,7 @@ export function LargeTestimonial() {
               <div className="flex justify-start items-center gap-5">
                 <Image
                   src="/images/guillermo-rauch.png"
-                  alt="Guillermo Rauch avatar"
+                  alt="Anonymous Node avatar"
                   width={48}
                   height={48}
                   className="w-12 h-12 relative rounded-full"

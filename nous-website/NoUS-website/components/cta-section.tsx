@@ -111,14 +111,13 @@ export function CTASection() {
             the way it should have been all along.
           </p>
         </div>
-        <Link href="#pricing-section">
-          <Button
-            className="px-[30px] py-2 bg-primary text-primary-foreground text-base font-bold uppercase tracking-wide leading-6 rounded box-glow hover:bg-primary-dark transition-all duration-200"
-            size="lg"
-          >
-            Join The Loop
-          </Button>
-        </Link>
+        <Button
+          asChild
+          className="px-[30px] py-2 bg-primary text-primary-foreground text-base font-bold uppercase tracking-wide leading-6 rounded box-glow hover:bg-primary-dark transition-all duration-200"
+          size="lg"
+        >
+          <Link href="#pricing-section">Join The Loop</Link>
+        </Button>
       </div>
     </section>
   )

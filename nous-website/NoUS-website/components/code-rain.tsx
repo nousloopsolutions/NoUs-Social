@@ -37,11 +37,13 @@ export function CodeRain() {
 
     setup()
 
-    let animationFrame: number
+    let animationFrame = 0
     let lastTime = 0
     const interval = 55 // ms between frames — controls fall speed
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     const draw = (time: number) => {
+      if (mediaQuery.matches) return
       animationFrame = requestAnimationFrame(draw)
       if (time - lastTime < interval) return
       lastTime = time
@@ -74,14 +76,31 @@ export function CodeRain() {
       }
     }
 
-    animationFrame = requestAnimationFrame(draw)
+    const startOrStop = () => {
+      cancelAnimationFrame(animationFrame)
+      animationFrame = 0
+      if (mediaQuery.matches) {
+        ctx.clearRect(0, 0, width, height)
+      } else {
+        animationFrame = requestAnimationFrame(draw)
+      }
+    }
 
-    const handleResize = () => setup()
+    startOrStop()
+
+    const handleResize = () => {
+      setup()
+      if (mediaQuery.matches) {
+        ctx.clearRect(0, 0, width, height)
+      }
+    }
     window.addEventListener("resize", handleResize)
+    mediaQuery.addEventListener("change", startOrStop)
 
     return () => {
       cancelAnimationFrame(animationFrame)
       window.removeEventListener("resize", handleResize)
+      mediaQuery.removeEventListener("change", startOrStop)
     }
   }, [])
 

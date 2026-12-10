@@ -17,13 +17,25 @@ export function FooterSection() {
           Our sign of rebellion in an endless winter.
         </p>
         <div className="flex justify-start items-start gap-3">
-          <a href="#" aria-label="Twitter" className="w-4 h-4 flex items-center justify-center">
+          <a
+            href="#"
+            aria-label="Twitter"
+            className="w-4 h-4 flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
             <Twitter className="w-full h-full text-muted-foreground" />
           </a>
-          <a href="#" aria-label="GitHub" className="w-4 h-4 flex items-center justify-center">
+          <a
+            href="#"
+            aria-label="GitHub"
+            className="w-4 h-4 flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
             <Github className="w-full h-full text-muted-foreground" />
           </a>
-          <a href="#" aria-label="LinkedIn" className="w-4 h-4 flex items-center justify-center">
+          <a
+            href="#"
+            aria-label="LinkedIn"
+            className="w-4 h-4 flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
             <Linkedin className="w-full h-full text-muted-foreground" />
           </a>
         </div>
@@ -33,19 +45,19 @@ export function FooterSection() {
         <div className="flex flex-col justify-start items-start gap-3">
           <h3 className="text-muted-foreground text-sm font-medium leading-5">The Loop</h3>
           <div className="flex flex-col justify-end items-start gap-2">
-            <a href="#features-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#features-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Manifesto
             </a>
-            <a href="#pricing-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#pricing-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Access Tiers
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Sovereignty
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Neural Previews
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Resistance Agents
             </a>
           </div>
@@ -53,19 +65,19 @@ export function FooterSection() {
         <div className="flex flex-col justify-start items-start gap-3">
           <h3 className="text-muted-foreground text-sm font-medium leading-5">The Cause</h3>
           <div className="flex flex-col justify-center items-start gap-2">
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Our Mission
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               The Founders
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Join Us
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Press Kit
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Contact
             </a>
           </div>
@@ -73,19 +85,19 @@ export function FooterSection() {
         <div className="flex flex-col justify-start items-start gap-3">
           <h3 className="text-muted-foreground text-sm font-medium leading-5">Resources</h3>
           <div className="flex flex-col justify-center items-start gap-2">
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Terms of use
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Open Firmware
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Documentation
             </a>
-            <a href="#faq-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#faq-section" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Community
             </a>
-            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors">
+            <a href="#" className="text-foreground text-sm font-normal leading-5 hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
               Support
             </a>
           </div>
