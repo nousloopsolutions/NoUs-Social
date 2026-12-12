@@ -214,6 +214,7 @@ const RealtimeCodingPreviews: React.FC = () => {
           }}
         >
           <svg
+            aria-hidden="true"
             width="2"
             height="285.088"
             viewBox="0 0 2 285.088"

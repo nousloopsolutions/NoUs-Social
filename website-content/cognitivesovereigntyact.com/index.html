@@ -38,7 +38,9 @@
     h3 { font-size: 1.1rem; }
     p { margin: 0 0 1rem 0; }
     .section { margin-bottom: 2rem; }
-    .meta { font-size: 0.875rem; color: #64748b; margin-bottom: 2rem; }
+    a { color: var(--accent); }
+    :where(a:any-link, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .meta { font-size: 0.875rem; color: #475569; margin-bottom: 2rem; }
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -66,7 +68,7 @@
   <header>
     <p class="meta">Legislative Portal · Cognitive Sovereignty Act</p>
     <div class="hero-seal" style="margin:1.5rem 0; text-align:center;">
-      <img src="https://assets.nousloop.io/the-act/hero-seal.webp" alt="CARB Seal" width="160" height="160" style="max-width:100%; height:auto;" />
+      <img src="https://assets.nousloop.io/the-act/hero-seal.webp" alt="Cognitive Agency Review Board (CARB) seal" width="160" height="160" fetchpriority="high" decoding="async" style="max-width:100%; height:auto;" />
     </div>
     <h1>The Cognitive Sovereignty Act</h1>
     <p class="meta">Official bill text, whitepapers, and lobbyist resources.</p>
@@ -112,8 +114,8 @@
   </main>
 
   <footer>
-    <span class="carb-badge" aria-label="CARB Severance Level S">
-      <img src="https://assets.nousloop.io/icons/carb-s.svg" alt="CARB Severance Level S" width="48" height="48" />
+    <span class="carb-badge">
+      <img src="https://assets.nousloop.io/icons/carb-s.svg" alt="" width="48" height="48" />
       <span>CARB Severance Level: <strong>S</strong></span>
     </span>
     <span style="margin-left: auto;">Cognitive Sovereignty Act · Legislative Portal</span>

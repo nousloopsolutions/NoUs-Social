@@ -23,6 +23,7 @@ const ParallelCodingAgents: React.FC<ParallelCodingAgentsProps> = ({ className =
 
   const CheckmarkIcon = () => (
     <svg
+      aria-hidden="true"
       width="13.885"
       height="13.885"
       viewBox="0 0 14 14"
@@ -42,6 +43,7 @@ const ParallelCodingAgents: React.FC<ParallelCodingAgentsProps> = ({ className =
 
   const RefreshIcon = () => (
     <svg
+      aria-hidden="true"
       width="13.885"
       height="13.885"
       viewBox="0 0 14 14"
@@ -69,6 +71,7 @@ const ParallelCodingAgents: React.FC<ParallelCodingAgentsProps> = ({ className =
 
   const SparklesIcon = () => (
     <svg
+      aria-hidden="true"
       width="13.885"
       height="13.885"
       viewBox="0 0 14 14"

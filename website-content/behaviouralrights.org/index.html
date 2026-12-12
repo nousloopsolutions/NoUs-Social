@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>Behavioural Rights — Data Ownership &amp; Cognitive Sovereignty</title>
   <style>
-    :root { --void: #0A0A0B; --flare: #FF8C00; --logic: #F5F5F7; --muted: #64748B; }
+    :root { --void: #0A0A0B; --flare: #FF8C00; --logic: #F5F5F7; --muted: #94A3B8; }
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; background: var(--void); color: var(--logic); margin: 0; padding: 0; line-height: 1.6; }
     .hero { position: relative; min-height: 40vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -16,18 +16,21 @@
     h1 { color: var(--logic); font-size: 1.75rem; }
     p { color: var(--muted); }
     a { color: var(--flare); }
+    :where(a:any-link, button):focus-visible { outline: 3px solid var(--flare); outline-offset: 3px; border-radius: 2px; }
     footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #1f2937; font-size: 0.875rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <img src="https://assets.nousloop.io/manifesto/observer-hero.webp" alt="Observer" />
-  </section>
-  <div class="container">
-    <h1>Behavioural Rights</h1>
-    <p>Public education on cognitive capture, data ethics, and the Cognitive Sovereignty Act.</p>
-    <p><a href="https://cognitivesovereigntyact.com/">The Act</a> · <a href="https://nousloop.io/">NOUS Loop</a></p>
-  </div>
+  <main id="main-content">
+    <section class="hero">
+      <img src="https://assets.nousloop.io/manifesto/observer-hero.webp" alt="Observer console display with glowing eye emblem" width="2816" height="1536" fetchpriority="high" decoding="async" />
+    </section>
+    <div class="container">
+      <h1>Behavioural Rights</h1>
+      <p>Public education on cognitive capture, data ethics, and the Cognitive Sovereignty Act.</p>
+      <p><a href="https://cognitivesovereigntyact.com/">The Act</a> · <a href="https://nousloop.io/">NOUS Loop</a></p>
+    </div>
+  </main>
   <footer class="container">
     CARB Severance Level: <strong>S</strong> · Behavioural Rights
   </footer>
