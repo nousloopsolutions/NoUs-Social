@@ -11,6 +11,7 @@ export function DashboardPreview() {
           sizes="(max-width: 768px) calc(100vw - 32px), 1160px"
           className="object-cover rounded-lg"
           priority
+          fetchPriority="high"
         />
       </div>
     </div>

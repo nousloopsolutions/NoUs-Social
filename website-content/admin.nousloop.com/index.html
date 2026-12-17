@@ -7,6 +7,11 @@
     <title>Sovereign Console | Nous Loop</title>
     <style>
         :root { --navy: #0f172a; --gold: #f59e0b; --amber: #d97706; --bg: #0A0A0B; }
+        *, *::before, *::after { box-sizing: border-box; }
+        .visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+        .skip-link:focus-visible { position: fixed; top: 12px; left: 12px; z-index: 1000; background: var(--navy); color: var(--gold); padding: 8px 14px; border: 2px solid var(--gold); border-radius: 4px; text-decoration: none; font-weight: bold; }
+        :where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+        input::placeholder { color: var(--amber); opacity: 1; }
         body { background: var(--bg); color: var(--gold); font-family: 'Courier New', monospace; margin: 0; padding: 20px; }
         .grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
         .panel { background: var(--navy); border: 1px solid var(--amber); padding: 15px; border-radius: 4px; }
@@ -16,9 +21,11 @@
         input { width: 100%; background: #000; border: 1px solid var(--gold); color: var(--gold); padding: 10px; margin-top: 10px; }
         #library-res { margin-top: 15px; color: #ccc; font-style: italic; }
         .status-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; background: #065f46; color: #fff; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <header style="margin-bottom: 20px;">
         <h1 style="margin:0;">THE EMERALD CITY <span style="font-size: 1rem; color: var(--amber);">[VDS 90000]</span></h1>
         <div id="connection-status"><span class="status-tag">SYST_OK</span> Connected to nousloop.cloudflareaccess.com</div>
@@ -31,11 +38,12 @@
             <p>Refinery: <span style="color: #22c55e;">ONLINE</span></p>
             <hr style="border: 0; border-top: 1px solid var(--navy);">
             <h2>Library Oracle</h2>
+            <label for="query-input" class="visually-hidden">Ask the Library</label>
             <input type="text" id="query-input" placeholder="Ask the Library...">
-            <div id="library-res">The Oracle is silent.</div>
+            <div id="library-res" aria-live="polite">The Oracle is silent.</div>
         </aside>
 
-        <main class="panel">
+        <main id="main-content" tabindex="-1" class="panel">
             <h2>Live Tesseract Feed (Vectorize)</h2>
             <div id="pulse-feed">Initiating link to Pool of Tears...</div>
         </main>
@@ -73,7 +81,7 @@
         }
 
         // Library Oracle: /v1/ask returns { answer, sources } (R2 docs via AI Search).
-        document.getElementById('query-input').addEventListener('keypress', async (e) => {
+        document.getElementById('query-input').addEventListener('keydown', async (e) => {
             if (e.key === 'Enter') {
                 const resBox = document.getElementById('library-res');
                 resBox.innerText = "Consulting archives...";

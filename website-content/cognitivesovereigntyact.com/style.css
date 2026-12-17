@@ -1,6 +1,12 @@
 /* The Cognitive Sovereignty Act — governmental / legislative overrides (optional) */
 /* Base styles are inlined in index.html for reliability. */
 
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid #1e40af;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 @media print {
   body { padding: 1rem; }
   .section { page-break-inside: avoid; }

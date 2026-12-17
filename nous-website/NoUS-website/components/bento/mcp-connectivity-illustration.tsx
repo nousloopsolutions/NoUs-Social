@@ -66,7 +66,7 @@ const McpConnectivityIllustration: React.FC<McpConnectivityIllustrationProps> = 
                 flexShrink: 0,
               }}
             >
-              <Search className="w-full h-full text-muted-foreground" />
+              <Search aria-hidden="true" className="w-full h-full text-muted-foreground" />
             </div>
             <span
               style={{
@@ -116,6 +116,8 @@ const McpConnectivityIllustration: React.FC<McpConnectivityIllustrationProps> = 
                   <img
                     src={integration.icon || "/placeholder.svg"}
                     alt={integration.name}
+                    width={24}
+                    height={24}
                     className="w-full h-full object-contain opacity-70 grayscale" // Apply opacity and grayscale
                   />
                 </div>
