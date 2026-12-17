@@ -38,6 +38,7 @@ The system is organized into six layers with fixed boundaries:
 - Be accurate; if unsure, flag for human review rather than guessing.
 
 ## Status notes
-- A dedicated public website repo was referenced internally but is not yet a live
-  standalone repo; the live presence is nousloop.com. Update this when that changes.
-  
+- No standalone `https://github.com/nousloopsolutions/NoUS-website` repository exists (`404`); the Next.js 15 landing page app is committed directly in this repository at [nous-website/NoUS-website/](nous-website/NoUS-website/README.md).
+- Static site bundles live in [website-content/](website-content/) (`admin.nousloop.com/`, `behaviouralrights.org/`, `cognitivesovereigntyact.com/`, `manifesto/`).
+- The public site `https://nousloop.com` currently redirects (`301`) to `https://nousloop.app/` (`200`).
+- Related repo docs: [README.md](README.md), [CONTENT_OPS.md](CONTENT_OPS.md), [content-calendar.md](content-calendar.md), [SOCIAL_PROGRESS.md](SOCIAL_PROGRESS.md), [drafts/README.md](drafts/README.md), and [docs/DIVERGENTS_MANIFESTO.md](docs/DIVERGENTS_MANIFESTO.md).

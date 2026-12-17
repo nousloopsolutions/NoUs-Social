@@ -2,6 +2,7 @@
 
 This log tracks all content-ops activity for the NoUs project's social presence.
 Agents append entries here; the human (Hovland) approves before anything is published.
+Workflow docs: [CONTENT_OPS.md](CONTENT_OPS.md) · [content-calendar.md](content-calendar.md) · [drafts/README.md](drafts/README.md) · [PROJECT_INFO.md](PROJECT_INFO.md).
 
 ## Standing Rules
 - Agents PREPARE and STAGE material only. Nothing is published without explicit human approval.
@@ -22,4 +23,4 @@ Agents append entries here; the human (Hovland) approves before anything is publ
 ## Activity Log
 | Date | Platform | Item | Status | Notes |
 |------|----------|------|--------|-------|
-| 2026-06-01 | — | Repo content-ops scaffold created | STAGED | Initial structure via PR, pending owner review |
+| 2026-06-01 | — | Repo content-ops scaffold created | STAGED | Initial structure via PR, pending owner review (PR #1 merged to `main`; no platform drafts under `drafts/` or `approved/` exist yet) |
